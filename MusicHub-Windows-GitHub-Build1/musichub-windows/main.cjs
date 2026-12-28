@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 const path = require('path');
 const Database = require('better-sqlite3');
 const bcrypt = require('bcryptjs');
@@ -59,6 +59,7 @@ function createWindow() {
       sandbox: true
     }
   });
+  win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:\/\//i.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.loadFile(path.join(__dirname, 'src', 'index.html'));
 }
 
@@ -128,3 +129,5 @@ ipcMain.handle('likes:toggle', (_, { userId, filePath }) => {
 ipcMain.handle('likes:list', (_, userId) =>
   db.prepare('SELECT file_path FROM likes WHERE user_id=?').all(userId).map(x=>x.file_path)
 );
+
+ipcMain.handle('shell:open-external', async (_, rawUrl) => { try { const url = new URL(String(rawUrl || '')); if (url.protocol !== 'https:') return {ok:false}; await shell.openExternal(url.toString()); return {ok:true}; } catch { return {ok:false}; } });

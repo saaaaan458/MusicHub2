@@ -1,7 +1,7 @@
 {
   "name": "musichub-desktop",
-  "version": "1.0.0",
-  "description": "Desktop music player and video hub",
+  "version": "1.2.0",
+  "description": "MusicHub desktop music discovery, player and profile",
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",

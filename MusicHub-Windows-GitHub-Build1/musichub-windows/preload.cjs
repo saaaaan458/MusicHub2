@@ -10,5 +10,6 @@ contextBridge.exposeInMainWorld('musicHub', {
   addHistory: data => ipcRenderer.invoke('history:add', data),
   listHistory: userId => ipcRenderer.invoke('history:list', userId),
   toggleLike: data => ipcRenderer.invoke('likes:toggle', data),
-  listLikes: userId => ipcRenderer.invoke('likes:list', userId)
+  listLikes: userId => ipcRenderer.invoke('likes:list', userId),
+  openExternal: url => ipcRenderer.invoke('shell:open-external', url)
 });

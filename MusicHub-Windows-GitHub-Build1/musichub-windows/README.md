@@ -59,3 +59,18 @@ This project includes `.github/workflows/build-windows.yml`.
 2. Open the repository's **Actions** tab.
 3. Select **Build MusicHub Windows installer** and click **Run workflow** (or push to `main`).
 4. When the workflow finishes, open its run and download the `MusicHub-Windows-Installer` artifact. It contains the Windows `.exe` installer.
+
+## Исправления интерфейса (обновление)
+- Окно входа/регистрации можно закрыть крестиком, кликом по фону или клавишей Esc; приложение открывается без обязательной авторизации.
+- Добавлены плавные анимации экранов, карточек, списков и диалога с поддержкой prefers-reduced-motion.
+- Улучшен разбор ссылок YouTube (watch, youtu.be, shorts, embed, live), добавлена проверка ID и сообщение об ошибке.
+- Исправлена обработка очереди аудио и добавлены события состояния воспроизведения.
+
+
+## MusicHub 1.2.0
+- Music discovery search shortcuts for SoundCloud, Spotify and YouTube Music.
+- Official SoundCloud and Spotify embeds for supported public links.
+- Profile page with local avatar, banner and bio.
+- Settings for dark/light theme, custom accent, background image/gradient and button shape.
+
+Provider search opens official provider pages. Full catalog aggregation and in-app streaming require developer credentials and OAuth. Spotify playback is subject to platform rules; YouTube Music has no public music-streaming API. No scraping or restriction bypass is used. Profile images and appearance settings are stored locally on this PC.
