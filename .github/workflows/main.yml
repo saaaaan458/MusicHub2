@@ -1,0 +1,45 @@
+
+name: Build MusicHub EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Find project folder
+        shell: pwsh
+        run: |
+          $p = Get-ChildItem -Path . -Filter package.json -Recurse |
+            Where-Object { $_.FullName -notmatch '\\node_modules\\' } |
+            Select-Object -First 1
+          if (-not $p) { throw "package.json not found" }
+          "PROJECT_DIR=$($p.Directory.FullName)" >> $env:GITHUB_ENV
+
+      - name: Install dependencies
+        run: npm install
+        working-directory: ${{ env.PROJECT_DIR }}
+
+      - name: Build EXE
+        run: npm run build:win
+        working-directory: ${{ env.PROJECT_DIR }}
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: MusicHub-Setup
+          path: ${{ env.PROJECT_DIR }}/dist/*.exe
+          if-no-files-found: error
+          retention-days: 14
