@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self' file: blob:; frame-src https://www.youtube-nocookie.com https://www.youtube.com;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">♫</span><span>MusicHub</span></div>
+      <div class="nav-label">МЕНЮ</div>
+      <button class="nav active" data-tab="player">♫ <span>Плеер</span></button>
+      <button class="nav" data-tab="youtube">▶ <span>YouTube</span></button>
+      <button class="nav" data-tab="library">▤ <span>Моя библиотека</span></button>
+      <div class="nav-label second">АККАУНТ</div>
+      <button class="nav" id="profileBtn">◎ <span>Профиль</span></button>
+      <div class="sidebar-bottom"><div class="avatar" id="avatar">?</div><div><b id="sideName">Гость</b><small id="sideEmail">Войдите в аккаунт</small></div><button id="logout" title="Выйти">↪</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="breadcrumbs">MusicHub <span>/</span> <b id="pageTitle">Плеер</b></div><div class="top-actions"><span class="status-dot"></span><span id="accountStatus">Локальный режим</span></div></header>
+      <section id="authView" class="auth-wrap">
+        <div class="auth-card">
+          <div class="brand auth-brand"><span class="brand-mark">♫</span> MusicHub</div>
+          <h1 id="authTitle">Добро пожаловать</h1><p class="muted" id="authSubtitle">Войдите, чтобы открыть свою библиотеку</p>
+          <form id="authForm">
+            <label id="nameLabel" class="hidden">Имя пользователя<input id="username" autocomplete="username" placeholder="Ваше имя"></label>
+            <label>Email<input id="email" type="email" autocomplete="email" placeholder="name@example.com" required></label>
+            <label>Пароль<input id="password" type="password" autocomplete="current-password" placeholder="Минимум 8 символов" required></label>
+            <button class="primary full" id="authSubmit">Войти</button>
+          </form>
+          <p class="auth-error" id="authError"></p>
+          <button class="link-button" id="authSwitch">Нет аккаунта? Зарегистрироваться</button>
+          <p class="tiny-note">Аккаунт и библиотека хранятся локально на этом компьютере.</p>
+        </div>
+      </section>
+      <section id="playerView" class="view">
+        <div class="welcome"><div><div class="eyebrow">ВАША МУЗЫКА</div><h1>Слушайте своё.</h1><p>Одна библиотека для любимых треков.</p></div><button class="primary" id="addMusic">＋ Добавить музыку</button></div>
+        <div class="stats"><div class="stat"><span>ПЛЕЙЛИСТЫ</span><b id="playlistCount">0</b></div><div class="stat"><span>ТРЕКИ В ОЧЕРЕДИ</span><b id="queueCount">0</b></div><div class="stat"><span>ИЗБРАННОЕ</span><b id="likeCount">0</b></div></div>
+        <div class="section-head"><div><h2>Ваши плейлисты</h2><p>Создавайте коллекции и добавляйте локальные треки.</p></div><button class="secondary" id="newPlaylist">＋ Новый плейлист</button></div>
+        <div class="playlist-grid" id="playlistGrid"></div>
+        <div class="section-head track-head"><div><h2>Треки</h2><p id="trackSubtitle">Выберите плейлист или добавьте музыку.</p></div></div>
+        <div class="track-list" id="trackList"><div class="empty">Пока здесь пусто. Добавьте аудиофайлы с компьютера.</div></div>
+      </section>
+      <section id="youtubeView" class="view hidden">
+        <div class="welcome"><div><div class="eyebrow">ВИДЕОПЛАТФОРМА</div><h1>Что посмотрим?</h1><p>Официальный встроенный YouTube-плеер.</p></div></div>
+        <div class="search-row"><input id="videoSearch" placeholder="Вставьте ссылку или ID видео YouTube"><button class="primary" id="loadVideo">Открыть видео</button></div>
+        <div class="video-frame" id="videoFrame"><div class="video-placeholder"><div class="play-icon">▶</div><b>Видео появится здесь</b><span>Вставьте ссылку YouTube выше.</span></div></div>
+        <p class="muted video-note">Поиск по каталогу YouTube требует собственного ключа YouTube Data API v3. Воспроизведение использует официальный embed-плеер.</p>
+      </section>
+      <section id="libraryView" class="view hidden">
+        <div class="welcome"><div><div class="eyebrow">ВАША КОЛЛЕКЦИЯ</div><h1>Библиотека</h1><p>Недавно прослушанные композиции и избранное.</p></div></div>
+        <div class="section-head"><div><h2>История прослушивания</h2></div></div><div class="track-list" id="historyList"></div>
+      </section>
+      <footer class="playerbar">
+        <div class="now-playing"><div class="cover" id="miniCover">♫</div><div class="now-meta"><b id="nowTitle">Ничего не играет</b><span id="nowArtist">Выберите трек</span></div><button class="like-btn" id="nowLike">♡</button></div>
+        <div class="controls"><div class="control-buttons"><button id="prevBtn">|◀</button><button class="play-btn" id="playBtn">▶</button><button id="nextBtn">▶|</button></div><div class="progress-row"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div></div>
+        <div class="volume"><span>◖</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"></div>
+        <audio id="audio"></audio>
+      </footer>
+    </main>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
